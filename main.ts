@@ -30,7 +30,7 @@ function main() {
   const buf = fs.readFileSync(inPath);
   const len = buf.length;
 
-  let out = Buffer.allocUnsafe(len === 0 ? 0 : Math.max(65536, 1 << 20));
+  let out = Buffer.allocUnsafe(len === 0 ? 0 : Math.min(1 << 20, Math.max(65536, len)));
   let outPos = 0;
   const digits = new Uint8Array(20);
 
